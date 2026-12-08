@@ -3,17 +3,15 @@ import { contact, socials } from '../data/club';
 const facebook = socials.find((s) => s.name === 'Facebook')!.url;
 ---
 
-<section>
+<section class="champ">
+  <img src="/img/seniors-champions.jpg" alt="Les seniors posent avec la coupe et la banderole Champions 2025-2026" width="1600" height="1200" loading="lazy" />
   <div class="wrap">
-    <div class="champ" data-reveal>
-      <img src="/img/seniors-champions.jpg" alt="Les seniors posent avec la coupe et la banderole Champions 2025-2026" width="1600" height="1200" loading="lazy" />
-      <div>
-        <h2>Champions 2025-2026</h2>
-        <p>Nos seniors ont terminé la saison avec le titre. Venez les encourager, les supporters sont toujours les bienvenus en tribune.</p>
-        <div class="links">
-          <a class="btn btn-light" href={contact.matchesUrl}>Calendrier des matchs</a>
-          <a class="btn ghost on-photo" href={facebook}>Suivre sur Facebook</a>
-        </div>
+    <div data-reveal>
+      <h2>Champions 2025-2026</h2>
+      <p>Nos seniors ont terminé la saison avec le titre. Venez les encourager, les supporters sont toujours les bienvenus en tribune.</p>
+      <div class="links">
+        <a class="btn btn-light" href={contact.matchesUrl}>Calendrier des matchs</a>
+        <a class="btn ghost on-photo" href={facebook}>Suivre sur Facebook</a>
       </div>
     </div>
   </div>

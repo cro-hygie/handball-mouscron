@@ -11,6 +11,7 @@ const {
   title = 'HC Mouscron | Club de handball familial à Mouscron',
   description = 'Club de handball familial à Mouscron : minis, U16, U18, seniors et loisir au Hall Max Lessines. Trois entraînements d\'essai gratuits.',
 } = Astro.props;
+const shareImage = new URL('/img/jeunes.jpg', Astro.site).href;
 ---
 
 <!doctype html>
@@ -20,6 +21,16 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_BE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="2048" />
+    <meta property="og:image:height" content="1493" />
+    <meta property="og:image:alt" content="Une équipe de jeunes du HC Mouscron en maillot vert et orange" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/img/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

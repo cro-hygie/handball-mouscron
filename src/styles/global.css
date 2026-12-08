@@ -79,7 +79,7 @@ section[id] { scroll-margin-top: 90px; }
 .brand { display: flex; align-items: center; gap: .75rem; font-weight: 800; font-size: var(--t3); text-decoration: none; }
 .brand img { width: 58px; height: 58px; background: #fff; border-radius: 50%; padding: 3px; }
 
-/* Hero: green field, one large photo of the champions */
+/* Hero: green field, one large photo of the youth team */
 .hero { background: var(--green); color: #fff; overflow: hidden; }
 .hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(5rem, 8vw, 6.5rem) clamp(4rem, 7vw, 6rem); }
 .hero h1 { font-size: var(--t1); line-height: .9; }
@@ -147,10 +147,13 @@ section[id] { scroll-margin-top: 90px; }
 .perks b::after { content: ". "; }
 
 /* Champions */
-.champ { position: relative; border-radius: var(--r); overflow: hidden; min-height: 30rem; display: grid; align-items: end; color: #fff; }
+/* Champions: the title photo edge to edge, text on the left */
+.champ { position: relative; overflow: hidden; min-height: clamp(34rem, 88vh, 56rem); display: grid; align-items: end; color: #fff; }
 .champ img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 .champ::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 30 18 / .85) 0%, rgb(10 30 18 / .35) 55%, rgb(10 30 18 / 0) 100%); }
-.champ > div { position: relative; z-index: 1; padding: clamp(1.5rem, 4vw, 3rem); max-width: 34rem; display: grid; gap: 1rem; }
+.champ .wrap { position: relative; z-index: 1; width: 100%; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.champ .wrap > div { max-width: 34rem; display: grid; gap: 1rem; }
+.champ h2 { font-size: var(--t1); line-height: .9; }
 .champ p { font-size: var(--t4); font-weight: 600; }
 .champ .links { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: .4rem; }
 .champ .on-photo { background: rgb(255 255 255 / .16); color: #fff; outline: 2px solid rgb(255 255 255 / .7); outline-offset: -2px; }
@@ -202,12 +205,14 @@ section[id] { scroll-margin-top: 90px; }
 .logos img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .p-join { font: 700 var(--t4)/1 var(--font); color: var(--green-2); white-space: nowrap; text-underline-offset: .3em; }
 
-footer { background: var(--green); color: var(--on-green); padding-block: 3rem; border-radius: var(--r) var(--r) 0 0; }
+footer { background: var(--green); color: var(--on-green); padding-top: 3rem; overflow: hidden; }
 footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
 footer .brand img { width: 64px; height: 64px; }
 footer b { display: block; font-weight: 800; margin-bottom: .3rem; }
 footer p, footer li { font-size: var(--t5); }
 footer ul { list-style: none; padding: 0; margin: 0; }
+/* The club name closes the page at full width */
+.foot-name { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; padding-inline: var(--m); font: 850 condensed 17.4vw/.78 var(--font); letter-spacing: -.02em; white-space: nowrap; transform: translateY(.12em); }
 
 /* Motion */
 @media (prefers-reduced-motion: no-preference) {
@@ -274,8 +279,9 @@ footer ul { list-style: none; padding: 0; margin: 0; }
   .brand img { width: 48px; height: 48px; }
   .hero .ctas .btn { flex: 1 1 100%; justify-content: center; }
   .family figure img.small { width: 40%; right: 3%; bottom: -6%; border-width: 6px; }
-  .champ { min-height: 0; background: var(--green); }
+  .champ { min-height: 0; background: var(--green); display: block; }
   .champ img { position: static; height: auto; aspect-ratio: 4 / 3; }
+  .champ h2 { font-size: var(--t2); }
   .champ::after { content: none; }
   .champ .links .btn { flex: 1 1 100%; justify-content: center; }
   .contact .actions .btn { flex: 1 1 auto; justify-content: center; }
