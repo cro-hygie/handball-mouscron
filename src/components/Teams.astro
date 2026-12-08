@@ -1,0 +1,20 @@
+---
+import { teams } from '../data/club';
+---
+
+<section class="sec" id="equipes">
+  <div class="wrap">
+    <div class="intro" data-reveal>
+      <h2>Une équipe pour chaque âge</h2>
+      <p>Filles et garçons, débutants ou confirmés. On commence chez les minis et on grandit avec le club.</p>
+    </div>
+    <div class="teams">
+      {teams.map((t) => (
+        <article class="team" data-reveal>
+          <img src={t.img} alt={t.alt} width={t.w} height={t.h} loading="lazy" />
+          <div><h3>{t.name}</h3><p>{t.who}</p><span class="when">{t.when}</span></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

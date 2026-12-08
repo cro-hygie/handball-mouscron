@@ -1,0 +1,100 @@
+---
+import { schedule, teams, season, restart, contact } from '../data/club';
+
+const minutes = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+};
+// One colour per team; a shared slot is split half and half
+const colour = (keys: string[]) =>
+  keys.length > 1 ? `linear-gradient(90deg, var(--${keys[0]}) 50%, var(--${keys[1]}) 50%)` : `var(--${keys[0]})`;
+const years = Array.from({ length: 2022 - 1940 + 1 }, (_, i) => 2022 - i);
+const hours = [17, 18, 19, 20, 21, 22];
+---
+
+<section id="horaires">
+  <div class="wrap">
+    <div class="week" data-reveal>
+      <div class="week-head">
+        <div class="intro">
+          <h2>Quand venir jouer ?</h2>
+          <p>Saison {season} au {contact.hall}, {contact.street.toLowerCase()}. Choisissez votre équipe ou entrez votre année de naissance.</p>
+        </div>
+      </div>
+      <div>
+        <div class="filters">
+          <div class="chips" role="group" aria-label="Filtrer par équipe">
+            {teams.map((t) => (
+              <button class="chip" type="button" data-chip={t.key} style={`--c:var(--${t.key})`} aria-pressed="false">{t.short}</button>
+            ))}
+          </div>
+          <span class="or" id="finder-or" hidden>ou</span>
+          <label class="finder" id="finder" hidden>
+            <span>Année de naissance</span>
+            <select id="year" name="year">
+              <option value="">Choisir</option>
+              {years.map((y) => <option value={y}>{y}</option>)}
+            </select>
+          </label>
+        </div>
+        <p class="result" id="result" aria-live="polite"></p>
+      </div>
+      <div class="planner" id="planner">
+        <span></span>
+        {schedule.map((d) => <p class="col-h">{d.day}{d.note && <small>{d.note}</small>}</p>)}
+        <div class="hours" aria-hidden="true">
+          {hours.map((h, i) => <span style={`--h:${i}`}>{h}h</span>)}
+        </div>
+        {schedule.map((d) => (
+          <div class="track">
+            {d.slots.map((s) => (
+              <div
+                class:list={['slot', s.lane]}
+                data-team={s.teams.join(' ')}
+                style={`--s:${minutes(s.start) - d.base * 60};--d:${minutes(s.end) - minutes(s.start)};--c:${colour(s.teams)}`}
+              >
+                <b>{s.label}</b><span>{s.start}-{s.end}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p class="week-note">{restart}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { teamFor } from '../lib/teamFor';
+
+  const planner = document.getElementById('planner')!;
+  const out = document.getElementById('result')!;
+  const year = document.getElementById('year') as HTMLSelectElement;
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+
+  function show(teams: string[]) {
+    planner.classList.toggle('filtered', teams.length > 0);
+    planner.querySelectorAll<HTMLElement>('.slot').forEach((el) =>
+      el.classList.toggle('hit', teams.some((t) => el.dataset.team!.split(' ').includes(t))),
+    );
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(teams.includes(c.dataset.chip!))));
+  }
+
+  // The year picker needs script, so it only appears when script runs
+  document.getElementById('finder')!.hidden = false;
+  document.getElementById('finder-or')!.hidden = false;
+
+  year.addEventListener('change', () => {
+    const r = year.value ? teamFor(parseInt(year.value, 10)) : null;
+    show(r ? r.teams : []);
+    out.innerHTML = r ? `<b>${r.text}</b>, cotisation ${r.fee} €` : '';
+  });
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      const on = c.getAttribute('aria-pressed') !== 'true';
+      show(on ? [c.dataset.chip!] : []);
+      out.textContent = '';
+      year.value = '';
+    }),
+  );
+</script>

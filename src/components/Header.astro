@@ -1,0 +1,46 @@
+---
+import { socials } from '../data/club';
+
+const left = [
+  { href: '#top', id: 'top', label: 'Accueil' },
+  { href: '#equipes', id: 'equipes', label: 'Équipes' },
+  { href: '#horaires', id: 'horaires', label: 'Horaires' },
+];
+const right = [
+  { href: '#cotisations', id: 'cotisations', label: 'Cotisations' },
+  { href: '#contact', id: 'contact', label: 'Contact' },
+];
+---
+
+<header class="top">
+  <div class="bar">
+    <nav class="nav-l" aria-label="Navigation principale">
+      {left.map((l, i) => <a href={l.href} data-nav={l.id} aria-current={i === 0 ? 'true' : 'false'}>{l.label}</a>)}
+    </nav>
+    <a class="logo-c" href="#top" aria-label="HC Mouscron, accueil"><img src="/img/logo.png" alt="" width="132" height="132" /></a>
+    <div class="nav-r">
+      <nav aria-label="Navigation suite">
+        {right.map((l) => <a href={l.href} data-nav={l.id}>{l.label}</a>)}
+      </nav>
+      <div class="socials">
+        {socials.map((s) => (
+          <a href={s.url} aria-label={`${s.name} du club`}>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={s.icon} /></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Highlight the nav link of the section in view
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav]');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      links.forEach((a) => a.setAttribute('aria-current', String(a.dataset.nav === e.target.id)));
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main > section[id]').forEach((s) => io.observe(s));
+</script>

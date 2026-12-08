@@ -1,0 +1,30 @@
+---
+import { prices, iban, payBefore } from '../data/club';
+---
+
+<section class="sec" id="cotisations">
+  <div class="wrap">
+    <div class="tarifs">
+      <div data-reveal>
+        <div class="intro">
+          <h2>Cotisations 2026-2027</h2>
+          <p>Une cotisation pour toute la saison. Le club est une ASBL et garde des prix bas.</p>
+        </div>
+        <ul class="list">
+          {prices.map((p) => (
+            <li><span class="what"><b>{p.name}</b><span>{p.who}</span></span><span class="dots"></span><span class="fee">{p.fee} €</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="siblings" data-reveal>
+        <h3>Plusieurs enfants au club ?</h3>
+        <p>La cotisation la plus élevée est payée normalement. Les suivantes ont 10 % de réduction.</p>
+        <div class="ex"><b>Un senior et un junior</b>220 € + 148,50 €</div>
+        <div class="ex"><b>Deux juniors et un mini</b>165 € + 148,50 € + 90 €</div>
+      </div>
+    </div>
+    <p class="aids" data-reveal>
+      <b>Besoin d'un coup de pouce ?</b> La cotisation peut être payée en 3 fois, il suffit de le demander au comité. Le Chèque Sport de la Ville de Mouscron, votre mutuelle ou votre employeur peuvent aussi en rembourser une partie. Paiement avant le {payBefore} par virement sur le compte <span class="iban">{iban}</span>, avec le nom et le prénom du joueur en communication.
+    </p>
+  </div>
+</section>

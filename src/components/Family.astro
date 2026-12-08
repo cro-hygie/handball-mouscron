@@ -1,0 +1,26 @@
+---
+const perks = [
+  { title: 'Cafétéria avec wifi', text: "Ouverte les soirs d'entraînement" },
+  { title: 'Parking gratuit', text: 'Juste devant le hall' },
+  { title: 'Vestiaires et douches', text: 'Pour repartir propre' },
+  { title: "Toute l'année", text: 'En salle, quelle que soit la météo' },
+];
+---
+
+<section class="sec">
+  <div class="wrap family">
+    <figure data-reveal>
+      <img src="/img/loisir.jpg" alt="Des parents de l'équipe loisir réunis devant le but" width="1440" height="1920" loading="lazy" />
+      <img class="small" src="/img/mini.jpg" alt="" width="590" height="787" loading="lazy" />
+    </figure>
+    <div data-reveal>
+      <div class="intro" style="margin:0">
+        <h2>Les parents aussi ont leur place</h2>
+        <p>Pendant que les enfants s'entraînent, on se retrouve à la cafétéria. Et le vendredi soir, ce sont les parents qui jouent.</p>
+      </div>
+      <ul class="perks">
+        {perks.map((p) => <li><b>{p.title}</b><span>{p.text}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>

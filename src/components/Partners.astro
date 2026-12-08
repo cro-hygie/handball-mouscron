@@ -1,0 +1,16 @@
+---
+import { partners, contact } from '../data/club';
+---
+
+<div class="wrap">
+  <div class="partners" data-reveal>
+    <div class="p-text">
+      <h2>Merci à nos partenaires</h2>
+      <p>Grâce à eux, le club garde des cotisations accessibles.</p>
+    </div>
+    <div class="logos">
+      {partners.map((p) => <span><img src={p.img} alt={p.name} width={p.w} height={p.h} loading="lazy" /></span>)}
+    </div>
+    <a class="p-join" href={`mailto:${contact.email}?subject=Devenir%20partenaire%20du%20HC%20Mouscron`}>Devenir partenaire</a>
+  </div>
+</div>

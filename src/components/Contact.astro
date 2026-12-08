@@ -1,0 +1,38 @@
+---
+import { contact } from '../data/club';
+const steps = [
+  { title: 'Choisissez votre créneau', text: 'Regardez le planning de votre équipe plus haut.' },
+  { title: 'Venez avec votre tenue', text: 'Une tenue de sport, des chaussures de salle propres et une gourde.' },
+  { title: "Présentez-vous à l'entraîneur", text: "Il vous accueille et vous intègre à l'équipe." },
+];
+---
+
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div data-reveal>
+      <div class="intro">
+        <h2>Venez essayer, c'est gratuit</h2>
+        <p>Les trois premiers entraînements sont offerts, sans engagement. Pas besoin de s'inscrire avant.</p>
+      </div>
+      <ol class="first">
+        {steps.map((s) => <li><div><b>{s.title}</b><span>{s.text}</span></div></li>)}
+      </ol>
+      <div class="actions">
+        <a class="btn btn-green" href={`mailto:${contact.email}`}>Écrire au secrétariat</a>
+        <a class="btn btn-line" href={contact.phoneHref}>Appeler</a>
+      </div>
+    </div>
+    <div class="hall-card" data-reveal>
+      <img src="/img/u16.jpg" alt="Une équipe du club devant le but au Hall Max Lessines" width="1200" height="897" loading="lazy" />
+      <div class="body">
+        <h3>{contact.hall}</h3>
+        <address>{contact.street}<br />{contact.city}</address>
+        <a class="btn btn-orange" href={contact.mapUrl}>Voir l'itinéraire</a>
+        <div class="reach">
+          <div><b>Téléphone</b><span class="select">{contact.phone}</span></div>
+          <div><b>E-mail</b><span class="select">{contact.email}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
