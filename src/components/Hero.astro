@@ -1,15 +1,3 @@
----
-// Pêle-mêle of the club's photos; class pmN sets each print's position and tilt
-const prints = [
-  { cls: 'pm2', img: '/img/jeunes.jpg', alt: 'Une équipe de jeunes en maillot vert et orange', w: 2048, h: 1493 },
-  { cls: 'pm1', img: '/img/seniors-champions.jpg', alt: 'Les seniors fêtent leur titre 2025-2026', w: 1600, h: 1200 },
-  { cls: 'pm6', img: '/img/u18.jpg', alt: "L'équipe U18 avec son entraîneur", w: 1600, h: 1200 },
-  { cls: 'pm3 tall', img: '/img/mini.jpg', alt: 'Les enfants du mini-handball', w: 590, h: 787 },
-  { cls: 'pm5 tall', img: '/img/loisir.jpg', alt: "L'équipe loisir en chasubles", w: 1440, h: 1920 },
-  { cls: 'pm4', img: '/img/u16.jpg', alt: "L'équipe U16 en maillot rouge", w: 1200, h: 897 },
-];
----
-
 <section class="hero" id="top">
   <div class="wrap">
     <div>
@@ -19,24 +7,11 @@ const prints = [
         <a class="btn btn-orange" href="#horaires">Trouver mon équipe</a>
         <a class="btn ghost" href="#contact">Nous contacter</a>
       </div>
-      <p class="facts"><span>5 équipes</span><span>Filles et garçons</span><span>Champions 2025-2026</span></p>
+      <p class="facts">Les trois premiers entraînements sont offerts, sans engagement.</p>
     </div>
-    <div class="shots" aria-label="Photos du club">
-      {prints.map((p, i) => (
-        <figure class={`pm ${p.cls}`} style={`--i:${i}`}>
-          <img src={p.img} alt={p.alt} width={p.w} height={p.h} />
-        </figure>
-      ))}
-      <p class="sticker">
-        <svg viewBox="0 0 200 200" role="img" aria-label="3 entraînements d'essai gratuits">
-          <defs><path id="ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
-          <circle cx="100" cy="100" r="98" fill="var(--orange)" />
-          <circle cx="100" cy="100" r="62" fill="none" stroke="var(--on-orange)" stroke-width="2.5" stroke-dasharray="3 6" opacity=".55" />
-          <text class="ring-txt"><textPath href="#ring" textLength="470" lengthAdjust="spacing">Entraînements d'essai ★ gratuits ★ sans engagement ★</textPath></text>
-          <text class="num" x="97" y="128" text-anchor="middle">3</text>
-          <text class="sub" x="100" y="148" text-anchor="middle">OFFERTS</text>
-        </svg>
-      </p>
-    </div>
+    <figure class="hero-pic">
+      <img src="/img/seniors-champions.jpg" alt="Les seniors fêtent leur titre 2025-2026" width="1600" height="1200" />
+      <figcaption>Nos seniors, champions 2025-2026.</figcaption>
+    </figure>
   </div>
 </section>

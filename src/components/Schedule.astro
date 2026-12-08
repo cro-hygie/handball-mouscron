@@ -39,7 +39,7 @@ const hours = [17, 18, 19, 20, 21, 22];
         </div>
         <p class="result" id="result" aria-live="polite"></p>
       </div>
-      <div class="planner" id="planner">
+      <div class="planner" id="planner" data-ui>
         <span></span>
         {schedule.map((d) => <p class="col-h">{d.day}{d.note && <small>{d.note}</small>}</p>)}
         <div class="hours" aria-hidden="true">
