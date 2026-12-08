@@ -30,7 +30,7 @@ const steps = [
         <a class="btn btn-orange" href={contact.mapUrl}>Voir l'itinéraire</a>
         <div class="reach">
           <div><b>Téléphone</b><span class="select">{contact.phone}</span></div>
-          <div><b>E-mail</b><span class="select">{contact.email}</span></div>
+          <div><b>E-mail</b><span class="select">{contact.email.split("@")[0]}@<wbr />{contact.email.split("@")[1]}</span></div>
         </div>
       </div>
     </div>
